@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>施工写真</title>
+<meta name="description" content="工種ごとの施工写真を掲載しています。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="photos">
+<main class="in">
+  <h1>施工写真</h1><p class="lead">工種を選ぶと写真を絞り込めます。写真を押すと大きく表示します。</p>
+  <div class="tabs" id="tabs" role="group" aria-label="工種を選ぶ"></div>
+  <div class="photos" id="photos"></div>
+</main>
+
+<dialog class="box" id="box" aria-label="写真の拡大表示">
+  <div class="top"><button type="button" id="boxClose">閉じる</button></div>
+  <div class="stage" id="stage"></div>
+  <div class="bottom">
+    <button type="button" id="boxPrev">前へ</button>
+    <div class="cap" aria-live="polite"><b id="boxCap"></b><small id="boxSub"></small></div>
+    <button type="button" id="boxNext">次へ</button>
+  </div>
+</dialog>
+
+<script src="data/site.js"></script>
+<script src="data/photos.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

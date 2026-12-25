@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>3Dモデル</title>
+<meta name="description" content="橋の3Dモデルを自由な角度から見られます。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}
+</script>
+</head>
+<body data-page="model">
+<main class="model-page">
+  <div class="model-title"><h1>3Dモデル</h1><p>ドラッグで回転、ホイールで拡大。部材を押すと名前を表示します。</p></div>
+  <div class="viewer" id="viewer">
+    <canvas id="c" aria-label="3Dモデル。ドラッグで回転、ホイールまたは2本指で拡大縮小"></canvas>
+    <div class="tl"><select id="model" aria-label="モデルを選ぶ" hidden></select></div>
+    <div class="tr"><button type="button" class="b" id="layerBtn" aria-expanded="false" aria-controls="layers">表示の切替</button></div>
+    <div class="panel" id="layers" hidden></div>
+    <div class="name" id="name" role="status" hidden></div>
+    <div class="bar" role="group" aria-label="視点">
+      <button type="button" class="b" data-view="iso">全体</button>
+      <button type="button" class="b" data-view="front">正面</button>
+      <button type="button" class="b" data-view="side">側面</button>
+      <button type="button" class="b" data-view="top">真上</button>
+      <button type="button" class="b" id="full" hidden>全画面</button>
+    </div>
+    <div class="msg" id="msg" role="status">3Dモデルを読み込んでいます</div>
+  </div>
+</main>
+<script>
+// 3D表示を始められないときに、理由を表示する
+if (location.protocol === 'file:') document.getElementById('msg').textContent = '3Dモデルは、ファイルを直接開いた場合は表示できません。\n公開したURLで確認してください。';
+else setTimeout(() => { if (!window.viewerReady) document.getElementById('msg').textContent = '3D表示の部品を読み込めませんでした。\nネットワークで cdn.jsdelivr.net への接続が許可されているか確認してください。'; }, 15000);
+</script>
+
+<script src="data/site.js"></script>
+<script src="data/photos.js"></script>
+<script src="js/site.js"></script>
+<script type="module" src="js/viewer.js"></script>
+</body>
+</html>

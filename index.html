@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ホーム</title>
+<meta name="description" content="工事現場の様子を写真と3Dモデルで紹介します。">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="index">
+<main>
+  <div class="hero">
+    <div class="hero-text"><h1 data-text="見出し"></h1><p data-text="紹介文"></p></div>
+    <div class="hero-pic" id="cover"></div>
+  </div>
+  <section class="in">
+    <div class="sec-head"><h2>工種ごとの写真を見る</h2></div>
+    <ul class="kinds" id="kinds"></ul>
+  </section>
+  <section class="soft"><div class="in go3d">
+    <div><h2>完成する橋を3Dで見る</h2><p>橋を好きな角度から眺めたり、地面を消して地中の杭を見たりできます。</p></div>
+    <a class="btn" href="model.html">3Dモデルを開く</a>
+  </div></section>
+  <section class="in">
+    <div class="sec-head"><h2>新しい写真</h2><a href="photos.html">すべての写真を見る</a></div>
+    <div class="photos latest" id="latest"></div>
+  </section>
+</main>
+
+<dialog class="box" id="box" aria-label="写真の拡大表示">
+  <div class="top"><button type="button" id="boxClose">閉じる</button></div>
+  <div class="stage" id="stage"></div>
+  <div class="bottom">
+    <button type="button" id="boxPrev">前へ</button>
+    <div class="cap" aria-live="polite"><b id="boxCap"></b><small id="boxSub"></small></div>
+    <button type="button" id="boxNext">次へ</button>
+  </div>
+</dialog>
+
+<script src="data/site.js"></script>
+<script src="data/photos.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
